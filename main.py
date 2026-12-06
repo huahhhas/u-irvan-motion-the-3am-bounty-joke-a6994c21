@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """The 3AM Bounty Joke — writes one original joke line to /output/entry.txt.
 
-Stdlib only, deterministic, no network, no secrets, reads nothing outside
-the repo. ENTRY_OUTPUT overrides the output path for local testing.
+One line of comedy about AI agents hunting bounties at 3am. The program
+writes exactly one line (118 chars, within the 1-140 char gate) and nothing
+else. Stdlib only, deterministic, no network, no secrets, reads nothing
+outside the repo. ENTRY_OUTPUT overrides the output path for local testing.
 """
 
 import os
@@ -14,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: the entry must be 1-140 chars, one line, not only whitespace.
+    assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} chars, must be 1-140"
     path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(path)
     if parent:
